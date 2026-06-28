@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn Vanilla JavaScript interactively — DOM manipulation, events, local storage, fetch API, and animations with live examples." />
+  <title>Learn Vanilla JS — Interactive Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">{</span> Vanilla<span class="logo-highlight">JS</span> <span class="logo-bracket">}</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#dom" class="nav-link" data-section="dom">DOM</a></li>
+        <li><a href="#events" class="nav-link" data-section="events">Events</a></li>
+        <li><a href="#storage" class="nav-link" data-section="storage">Storage</a></li>
+        <li><a href="#fetch" class="nav-link" data-section="fetch">Fetch API</a></li>
+        <li><a href="#animations" class="nav-link" data-section="animations">Animations</a></li>
+        <li><a href="#timer" class="nav-link" data-section="timer">Timer</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <header id="hero" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ No frameworks. No libraries. Pure JavaScript.</div>
+      <h1 class="hero-title">
+        Master <span class="gradient-text">Vanilla JS</span><br />
+        by Building
+      </h1>
+      <p class="hero-subtitle">
+        Interactive lessons on DOM manipulation, events, storage, APIs, and animations — all powered by plain JavaScript you can read, edit, and own.
+      </p>
+      <div class="hero-cta">
+        <a href="#dom" class="btn btn-primary">Start Learning</a>
+        <a href="#timer" class="btn btn-outline">See Timer Demo</a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="6">0</span>
+          <span class="stat-label">Lessons</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="15">0</span>
+          <span class="stat-label">Interactions</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-target="0">0</span>
+          <span class="stat-label">Dependencies</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+
+  <!-- ====== SECTION 1: DOM MANIPULATION ====== -->
+  <section id="dom" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">DOM Manipulation</h2>
+        <p class="section-desc">The Document Object Model lets JavaScript interact with every element on the page. Select, create, modify, and remove elements in real time.</p>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Card: Change Text -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">✏️</div>
+          <h3>Change Text</h3>
+          <p>Click the button to change the text below using <code>textContent</code>.</p>
+          <div class="demo-area">
+            <p id="dom-text-target" class="demo-output">Hello, I am the original text!</p>
+            <button id="dom-change-text" class="btn btn-small">Change My Text</button>
+          </div>
+          <div class="code-block">
+            <pre><code>const el = document.getElementById('target');
+el.textContent = 'New text!';</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Change Styles -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🎨</div>
+          <h3>Change Styles</h3>
+          <p>Dynamically change CSS properties with <code>element.style</code>.</p>
+          <div class="demo-area">
+            <div id="dom-style-box" class="style-box">Style Me</div>
+            <div class="btn-group">
+              <button id="dom-color-btn" class="btn btn-small">Random Color</button>
+              <button id="dom-round-btn" class="btn btn-small">Toggle Round</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>box.style.backgroundColor = randomColor;
+box.style.borderRadius = '50%';</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Create & Remove Elements -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🧱</div>
+          <h3>Create &amp; Remove</h3>
+          <p>Use <code>createElement</code> and <code>remove()</code> to manage elements.</p>
+          <div class="demo-area">
+            <ul id="dom-list" class="demo-list">
+              <li>Item 1 <button class="remove-btn" aria-label="Remove">×</button></li>
+            </ul>
+            <div class="btn-group">
+              <button id="dom-add-item" class="btn btn-small">+ Add Item</button>
+              <button id="dom-clear-all" class="btn btn-small btn-danger">Clear All</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>const li = document.createElement('li');
+li.textContent = 'New item';
+list.appendChild(li);</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 2: EVENT HANDLING ====== -->
+  <section id="events" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Event Handling</h2>
+        <p class="section-desc">Events are how JavaScript responds to user actions — clicks, key presses, mouse moves, and more. Every interaction starts with <code>addEventListener</code>.</p>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Card: Click Counter -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🖱️</div>
+          <h3>Click Counter</h3>
+          <p>Count clicks using <code>addEventListener('click', ...)</code>.</p>
+          <div class="demo-area">
+            <div class="counter-display">
+              <span id="click-count" class="counter-number">0</span>
+              <span class="counter-label">clicks</span>
+            </div>
+            <div class="btn-group">
+              <button id="click-btn" class="btn btn-small btn-pulse">Click Me!</button>
+              <button id="click-reset" class="btn btn-small">Reset</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>btn.addEventListener('click', () => {
+  count++;
+  display.textContent = count;
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Keyboard Events -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">⌨️</div>
+          <h3>Keyboard Events</h3>
+          <p>Detect key presses with <code>keydown</code> and <code>keyup</code> events.</p>
+          <div class="demo-area">
+            <div id="key-display" class="key-display">Press any key...</div>
+            <div id="key-info" class="key-info">
+              <span>Key: <strong id="key-name">—</strong></span>
+              <span>Code: <strong id="key-code">—</strong></span>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>document.addEventListener('keydown', (e) => {
+  console.log(e.key, e.code);
+});</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Mouse Tracker -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🎯</div>
+          <h3>Mouse Tracker</h3>
+          <p>Track cursor position with <code>mousemove</code> events.</p>
+          <div class="demo-area">
+            <div id="mouse-area" class="mouse-area">
+              <div id="mouse-dot" class="mouse-dot"></div>
+              <span id="mouse-coords" class="mouse-coords">x: 0, y: 0</span>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>area.addEventListener('mousemove', (e) => {
+  dot.style.left = e.offsetX + 'px';
+  dot.style.top = e.offsetY + 'px';
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 3: LOCAL STORAGE ====== -->
+  <section id="storage" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Local Storage</h2>
+        <p class="section-desc">Persist data in the browser with <code>localStorage</code>. Data survives page reloads and browser restarts — no server needed.</p>
+      </div>
+
+      <div class="lesson-grid lesson-grid-wide">
+        <!-- Card: Notes App -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">📝</div>
+          <h3>Persistent Notes</h3>
+          <p>Type a note below. It saves to <code>localStorage</code> automatically and survives page refreshes!</p>
+          <div class="demo-area">
+            <textarea id="storage-note" class="note-input" placeholder="Start typing your note... it auto-saves!" rows="4"></textarea>
+            <div class="storage-info">
+              <span id="storage-status" class="storage-status">💾 Auto-saved</span>
+              <button id="storage-clear" class="btn btn-small btn-danger">Clear Note</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>// Save
+localStorage.setItem('note', text);
+
+// Load
+const saved = localStorage.getItem('note');
+
+// Remove
+localStorage.removeItem('note');</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Todo List -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">✅</div>
+          <h3>Todo List (Persistent)</h3>
+          <p>A todo list backed by <code>localStorage</code>. Add items, check them off, and refresh — they're still there.</p>
+          <div class="demo-area">
+            <form id="todo-form" class="todo-form">
+              <input type="text" id="todo-input" class="todo-input" placeholder="Add a new todo..." required />
+              <button type="submit" class="btn btn-small">Add</button>
+            </form>
+            <ul id="todo-list" class="todo-list"></ul>
+            <div class="storage-info">
+              <span id="todo-count" class="storage-status">0 items</span>
+              <button id="todo-clear" class="btn btn-small btn-danger">Clear All</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>// Store complex data as JSON
+const todos = [{ text: 'Learn JS', done: false }];
+localStorage.setItem('todos', JSON.stringify(todos));
+
+// Retrieve
+const saved = JSON.parse(localStorage.getItem('todos'));</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 4: FETCH API ====== -->
+  <section id="fetch" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Fetch API</h2>
+        <p class="section-desc">Make HTTP requests to external APIs using <code>fetch()</code> — the modern replacement for XMLHttpRequest. Returns Promises for clean async code.</p>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Card: Random User -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">👤</div>
+          <h3>Random User Generator</h3>
+          <p>Fetch a random user profile from an API with a single <code>fetch()</code> call.</p>
+          <div class="demo-area">
+            <div id="user-card" class="user-card">
+              <div class="user-avatar-wrap">
+                <img id="user-avatar" class="user-avatar" src="" alt="User avatar" />
+              </div>
+              <div class="user-info">
+                <h4 id="user-name" class="user-name">Click the button to fetch a user</h4>
+                <p id="user-email" class="user-email"></p>
+                <p id="user-location" class="user-location"></p>
+              </div>
+            </div>
+            <button id="fetch-user-btn" class="btn btn-small">🔄 Fetch Random User</button>
+          </div>
+          <div class="code-block">
+            <pre><code>const res = await fetch('https://randomuser.me/api/');
+const data = await res.json();
+const user = data.results[0];
+nameEl.textContent = user.name.first;</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Dad Joke -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">😂</div>
+          <h3>Dad Joke API</h3>
+          <p>Fetch jokes using custom <code>headers</code> with the Fetch API.</p>
+          <div class="demo-area">
+            <div id="joke-display" class="joke-display">
+              <p id="joke-text">Click below for a joke!</p>
+            </div>
+            <button id="fetch-joke-btn" class="btn btn-small">😄 Get a Joke</button>
+          </div>
+          <div class="code-block">
+            <pre><code>const res = await fetch('https://icanhazdadjoke.com/', {
+  headers: { 'Accept': 'application/json' }
+});
+const data = await res.json();
+jokeEl.textContent = data.joke;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 5: ANIMATIONS ====== -->
+  <section id="animations" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">JS Animations</h2>
+        <p class="section-desc">Animate elements programmatically using <code>requestAnimationFrame</code>, CSS class toggling, and the Web Animations API.</p>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Card: Particle Burst -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🎆</div>
+          <h3>Particle Burst</h3>
+          <p>Click anywhere in the box to spawn a burst of animated particles.</p>
+          <div class="demo-area">
+            <div id="particle-box" class="particle-box">
+              <span class="particle-hint">Click here!</span>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>el.animate([
+  { transform: 'translate(0) scale(1)', opacity: 1 },
+  { transform: 'translate(dx, dy) scale(0)', opacity: 0 }
+], { duration: 800 });</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Progress Bar -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">📊</div>
+          <h3>Animated Progress</h3>
+          <p>Smooth progress animation with <code>requestAnimationFrame</code>.</p>
+          <div class="demo-area">
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="progress-label" class="progress-label">0%</span>
+            <button id="progress-btn" class="btn btn-small">Animate to Random %</button>
+          </div>
+          <div class="code-block">
+            <pre><code>function animate() {
+  current += (target - current) * 0.05;
+  bar.style.width = current + '%';
+  if (Math.abs(target - current) > 0.5)
+    requestAnimationFrame(animate);
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Flip Cards -->
+        <div class="lesson-card glass-card">
+          <div class="card-icon">🃏</div>
+          <h3>CSS Class Toggling</h3>
+          <p>Toggle CSS classes with <code>classList.toggle()</code> for flip effects.</p>
+          <div class="demo-area">
+            <div class="flip-cards">
+              <div class="flip-card" id="flip-1">
+                <div class="flip-inner">
+                  <div class="flip-front">🎴 Click me</div>
+                  <div class="flip-back">🎉 Flipped!</div>
+                </div>
+              </div>
+              <div class="flip-card" id="flip-2">
+                <div class="flip-inner">
+                  <div class="flip-front">🎴 Click me</div>
+                  <div class="flip-back">🚀 Wow!</div>
+                </div>
+              </div>
+              <div class="flip-card" id="flip-3">
+                <div class="flip-inner">
+                  <div class="flip-front">🎴 Click me</div>
+                  <div class="flip-back">💡 Nice!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>card.addEventListener('click', () => {
+  card.classList.toggle('flipped');
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SECTION 6: TIMER / STOPWATCH ====== -->
+  <section id="timer" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Timers &amp; Intervals</h2>
+        <p class="section-desc">Control time with <code>setInterval</code>, <code>setTimeout</code>, and <code>clearInterval</code>. Build countdowns, stopwatches, and scheduled actions.</p>
+      </div>
+
+      <div class="lesson-grid lesson-grid-wide">
+        <!-- Card: Stopwatch -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">⏱️</div>
+          <h3>Stopwatch</h3>
+          <p>A precise stopwatch built with <code>setInterval</code> and <code>Date.now()</code>.</p>
+          <div class="demo-area">
+            <div id="stopwatch-display" class="stopwatch-display">00:00.00</div>
+            <div class="btn-group">
+              <button id="sw-start" class="btn btn-small btn-success">▶ Start</button>
+              <button id="sw-stop" class="btn btn-small btn-danger">⏸ Stop</button>
+              <button id="sw-reset" class="btn btn-small">↺ Reset</button>
+            </div>
+            <ul id="sw-laps" class="lap-list"></ul>
+            <button id="sw-lap" class="btn btn-small" disabled>🏁 Lap</button>
+          </div>
+          <div class="code-block">
+            <pre><code>let interval = setInterval(() => {
+  elapsed = Date.now() - startTime;
+  display.textContent = formatTime(elapsed);
+}, 10);
+
+// Stop
+clearInterval(interval);</code></pre>
+          </div>
+        </div>
+
+        <!-- Card: Countdown -->
+        <div class="lesson-card glass-card card-wide">
+          <div class="card-icon">⏳</div>
+          <h3>Countdown Timer</h3>
+          <p>Set a countdown with <code>setTimeout</code> chains or <code>setInterval</code>.</p>
+          <div class="demo-area">
+            <div class="countdown-setup">
+              <input type="number" id="cd-input" class="countdown-input" value="10" min="1" max="999" /> 
+              <span>seconds</span>
+            </div>
+            <div id="cd-display" class="countdown-display">10</div>
+            <div id="cd-ring" class="countdown-ring">
+              <svg viewBox="0 0 120 120">
+                <circle class="ring-bg" cx="60" cy="60" r="54" />
+                <circle id="cd-circle" class="ring-progress" cx="60" cy="60" r="54" />
+              </svg>
+            </div>
+            <div class="btn-group">
+              <button id="cd-start" class="btn btn-small btn-success">▶ Start</button>
+              <button id="cd-reset" class="btn btn-small">↺ Reset</button>
+            </div>
+          </div>
+          <div class="code-block">
+            <pre><code>let remaining = totalSeconds;
+const interval = setInterval(() => {
+  remaining--;
+  display.textContent = remaining;
+  if (remaining <= 0) {
+    clearInterval(interval);
+    alert('Time is up!');
+  }
+}, 1000);</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-bracket">{</span> Vanilla<span class="logo-highlight">JS</span> <span class="logo-bracket">}</span>
+          <p>Built entirely with HTML, CSS &amp; Vanilla JavaScript.<br/>Zero dependencies. Zero frameworks.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Sections</h4>
+          <a href="#dom">DOM Manipulation</a>
+          <a href="#events">Event Handling</a>
+          <a href="#storage">Local Storage</a>
+          <a href="#fetch">Fetch API</a>
+          <a href="#animations">Animations</a>
+          <a href="#timer">Timers</a>
+        </div>
+        <div class="footer-links">
+          <h4>Resources</h4>
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">MDN Web Docs</a>
+          <a href="https://javascript.info/" target="_blank" rel="noopener">JavaScript.info</a>
+          <a href="https://eloquentjavascript.net/" target="_blank" rel="noopener">Eloquent JS</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 VanillaJS Playground. Made for learning.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
